@@ -1,0 +1,57 @@
+import type { SxProps, Theme } from '@mui/material/styles'
+
+/** Styles for the elements MapLibre places on the map by itself. */
+export const mapStyles: SxProps<Theme> = {
+  position: 'relative',
+  height: '100%',
+  '& .map': { position: 'absolute', inset: 0 },
+  '& .marker': { display: 'grid', placeItems: 'center', pointerEvents: 'none' },
+  '& .pin': {
+    width: 14,
+    height: 14,
+    borderRadius: '50%',
+    border: '4px solid',
+    borderColor: 'primary.main',
+    bgcolor: 'background.paper',
+    fontSize: 0,
+    zIndex: 1,
+  },
+  '& .truck': {
+    width: 34,
+    height: 34,
+    borderRadius: '50%',
+    color: 'primary.contrastText',
+    bgcolor: 'primary.main',
+    border: '2px solid #fff',
+    boxShadow: '0 1px 4px rgb(8 40 50 / 0.4)',
+    zIndex: 3,
+  },
+  '& .route-label': {
+    fontFamily: 'fontFamily',
+    fontSize: '0.8125rem',
+    fontWeight: 600,
+    whiteSpace: 'pre',
+    padding: '3px 9px',
+    borderRadius: '7px',
+    border: '1px solid',
+    borderColor: 'divider',
+    color: 'text.primary',
+    bgcolor: 'background.paper',
+    boxShadow: '0 1px 3px rgb(8 40 50 / 0.22)',
+    cursor: 'pointer',
+    zIndex: 2,
+    '&[data-selected="true"]': {
+      color: 'primary.contrastText',
+      bgcolor: 'primary.main',
+      borderColor: 'primary.main',
+    },
+    '&:focus-visible': { outline: '3px solid', outlineColor: 'primary.light' },
+  },
+  '& .maplibregl-popup': { zIndex: 4 },
+  '& .maplibregl-popup-content': {
+    fontFamily: 'fontFamily',
+    padding: '12px 14px',
+    borderRadius: '10px',
+    boxShadow: '0 2px 10px rgb(8 40 50 / 0.25)',
+  },
+}
