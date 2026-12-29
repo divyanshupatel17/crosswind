@@ -1,0 +1,25 @@
+[project]
+name = "crosswind-api"
+version = "1.0.0"
+description = "Weather-aware truck routing API"
+requires-python = ">=3.12"
+dependencies = [
+  "django>=5.2,<6",
+  "djangorestframework>=3.16",
+  "httpx>=0.28",
+  "tzfpy>=1.0",
+  "tzdata>=2025.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
